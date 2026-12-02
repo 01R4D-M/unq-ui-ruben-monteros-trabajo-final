@@ -1,75 +1,38 @@
-# React + TypeScript + Vite
+# Palabras Encadenadas
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Trabajo Final Integrador de **UIs** — juego de palabras encadenadas hecho con **React + TypeScript + Vite**.
 
-Currently, two official plugins are available:
+Forma la cadena más larga posible de palabras válidas antes de que se termine el tiempo.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Reglas
 
-## React Compiler
+- La primera palabra puede ser cualquiera del diccionario español.
+- Cada palabra siguiente debe:
+  - existir en el diccionario,
+  - no haber sido usada antes en la partida,
+  - empezar con la última letra de la palabra anterior.
+- Cada letra de una palabra válida vale **1 punto**.
+- Cada turno dura **15 segundos**: el contador arranca con la primera palabra y se reinicia con cada palabra válida. Si llega a 0, la partida termina.
+- Las palabras inválidas no se agregan a la cadena ni reinician el contador, y se informa el motivo (no existe, ya fue utilizada o no respeta la cadena).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Ejemplo: `casa` → `árbol` → `luna` = 4 + 5 + 4 = **13 puntos**.
 
-## Expanding the ESLint configuration
+## Cómo descargar e instalar
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Requisitos: [Node.js](https://nodejs.org/) 20 o superior y npm.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Se debe ejecutar en la terminal:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/ruben-monteros/unq-ui-ruben-monteros-trabajo-final.git
+cd unq-ui-ruben-monteros-trabajo-final
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Cómo ejecutarlo localmente
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev
 ```
+
+Vite muestra la URL en la terminal (por defecto `http://localhost:5173`). Abrala en el navegador para jugar.
