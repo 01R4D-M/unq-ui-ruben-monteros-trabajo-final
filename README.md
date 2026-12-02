@@ -1,6 +1,6 @@
 # Palabras Encadenadas
 
-Trabajo Final Integrador de **UIs** — juego de palabras encadenadas hecho con **React + TypeScript + Vite**.
+Juego de palabras encadenadas hecho con **React + TypeScript + Vite**.
 
 Forma la cadena más larga posible de palabras válidas antes de que se termine el tiempo.
 
